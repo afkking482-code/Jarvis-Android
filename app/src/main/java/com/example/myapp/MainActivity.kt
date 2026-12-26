@@ -84,40 +84,6 @@ class MainActivity : Activity() {
             }
             else -> speak("Sorry, I don't understand that command")
         }
-    }override fun onActivityResult(
-        requestCode: Int,
-        resultCode: Int,
-        data: Intent?
-    ) {
-        super.onActivityResult(requestCode, resultCode, data)
-
-        if (requestCode == 100 && resultCode == RESULT_OK) {
-            val command = data
-                ?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-                ?.firstOrNull()
-                .orEmpty()
-
-            status.text = command
-            handleCommand(command.lowercase(Locale.ROOT))
-        }
-    }
-
-    private fun handleCommand(command: String) {
-        when {
-            command.contains("youtube") -> openApp(
-                "com.google.android.youtube", "Opening YouTube"
-            )
-            command.contains("chrome") -> openApp(
-                "com.android.chrome", "Opening Chrome"
-            )
-            command.contains("settings") -> {
-                startActivity(
-                    Intent(android.provider.Settings.ACTION_SETTINGS)
-                )
-                speak("Opening settings")
-            }
-            else -> speak("Sorry, I don't understand that command")
-        }
     }private fun openApp(packageName: String, message: String) {
         val launchIntent =
             packageManager.getLaunchIntentForPackage(packageName)
